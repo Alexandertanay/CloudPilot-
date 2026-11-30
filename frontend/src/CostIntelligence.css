@@ -1,0 +1,527 @@
+
+.cost-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #e7eaf0;
+  animation: costFadeIn 0.3s ease;
+}
+
+@keyframes costFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cost-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.cost-page-header h1 {
+  margin: 9px 0 7px;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.cost-page-header p,
+.cost-panel-header p {
+  margin: 0;
+  color: #929baa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cost-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6da9ff;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+.cost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #303b4e;
+  border-radius: 9px;
+  background: #172235;
+  color: #e7eaf0;
+  font-size: 12px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+.cost-button:hover:not(:disabled) {
+  border-color: #538de0;
+  background: #1c2d46;
+}
+
+.cost-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cost-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #66532e;
+  border-radius: 10px;
+  background: #282317;
+  color: #e9c77c;
+}
+
+.cost-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cost-notice div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cost-notice strong {
+  font-size: 12px;
+}
+
+.cost-notice span {
+  color: #c1b18d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cost-summary-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 15px;
+}
+
+.cost-summary-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #252e3d;
+  border-radius: 12px;
+  background: #111722;
+}
+
+.cost-total-card {
+  border-color: #294c43;
+  background: linear-gradient(135deg, #14251f, #111722);
+}
+
+.cost-card-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a4afbf;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.cost-card-label svg {
+  color: #7caeff;
+}
+
+.cost-summary-card h2 {
+  margin: 19px 0 7px;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-total-card h2 {
+  color: #71d5a6;
+  font-size: 34px;
+}
+
+.cost-card-footnote {
+  color: #8792a2;
+  font-size: 10px;
+}
+
+.cost-status-value {
+  color: #71d5a6;
+  font-size: 24px !important;
+}
+
+.cost-content-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.cost-panel {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #252e3d;
+  border-radius: 12px;
+  background: #111722;
+}
+
+.cost-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.cost-panel-header h3,
+.cost-assumptions h3 {
+  margin: 0 0 6px;
+  color: #e7eaf0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cost-panel-header > svg {
+  color: #8e9db1;
+}
+
+.cost-period {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border: 1px solid #303b4e;
+  border-radius: 6px;
+  color: #9aa7b9;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.cost-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cost-breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cost-breakdown-top,
+.cost-service-name,
+.cost-service-value {
+  display: flex;
+  align-items: center;
+}
+
+.cost-breakdown-top {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cost-service-name {
+  gap: 10px;
+  color: #dbe1eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cost-service-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.cost-service-icon.ec2 {
+  color: #77aaff;
+  background: #1b2d49;
+}
+
+.cost-service-icon.ebs {
+  color: #c19aff;
+  background: #302342;
+}
+
+.cost-service-icon.ecs {
+  color: #64d5b4;
+  background: #183a34;
+}
+
+.cost-service-value {
+  gap: 10px;
+  text-align: right;
+}
+
+.cost-service-value strong {
+  color: #e6ebf3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-service-value span {
+  min-width: 42px;
+  color: #8e9aaa;
+  font-size: 10px;
+}
+
+.cost-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #27303e;
+}
+
+.cost-progress-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.cost-progress-fill.ec2 {
+  background: #6098ef;
+}
+
+.cost-progress-fill.ebs {
+  background: #a17ad7;
+}
+
+.cost-progress-fill.ecs {
+  background: #4bbd9d;
+}
+
+.cost-overview-total {
+  margin-top: 7px;
+  color: #71d5a6;
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-overview-caption {
+  margin: 7px 0 19px;
+  color: #8995a6;
+  font-size: 11px;
+}
+
+.cost-overview-divider {
+  height: 1px;
+  margin-bottom: 17px;
+  background: #293342;
+}
+
+.cost-overview-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  color: #929eae;
+  font-size: 11px;
+}
+
+.cost-overview-row strong {
+  color: #dce2eb;
+  font-weight: 600;
+  text-align: right;
+}
+
+.cost-resource-panel {
+  padding-bottom: 10px;
+}
+
+.cost-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.cost-table th {
+  padding: 12px 13px;
+  border-bottom: 1px solid #2a3443;
+  color: #8491a3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cost-table td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #222c3a;
+  color: #bac4d2;
+  font-size: 11px;
+}
+
+.cost-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cost-resource-id {
+  color: #8eb9ff !important;
+  font-family: monospace;
+}
+
+.cost-resource-price {
+  color: #73d6a6 !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-state-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #222e3d;
+  color: #b7c6d9;
+  font-size: 10px;
+}
+
+.cost-assumptions {
+  padding: 19px 21px;
+  border: 1px solid #252e3d;
+  border-radius: 12px;
+  background: #101620;
+}
+
+.cost-assumptions p,
+.cost-assumptions li {
+  color: #929eae;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.cost-assumptions ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 19px;
+  margin-bottom: 0;
+}
+
+.cost-unsupported-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-top: 1px solid #293342;
+  font-size: 11px;
+}
+
+.cost-unsupported-row strong {
+  color: #e0e6ef;
+  font-family: monospace;
+}
+
+.cost-unsupported-row span {
+  color: #9ba6b5;
+}
+
+.cost-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  border: 1px solid #77423e;
+  border-radius: 8px;
+  background: #301e20;
+  color: #f0aaa3;
+  font-size: 11px;
+}
+
+.cost-state,
+.cost-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+  color: #9ba8ba;
+  text-align: center;
+}
+
+.cost-error h3 {
+  margin: 0;
+  color: #e7eaf0;
+  font-size: 16px;
+}
+
+.cost-error p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.cost-empty {
+  padding: 20px;
+  color: #929eae;
+  text-align: center;
+  font-size: 12px;
+}
+
+.spin {
+  animation: costSpin 1s linear infinite;
+}
+
+@keyframes costSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1000px) {
+  .cost-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cost-total-card {
+    grid-column: span 2;
+  }
+
+  .cost-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cost-page-header {
+    flex-direction: column;
+  }
+
+  .cost-page-header h1 {
+    font-size: 23px;
+  }
+
+  .cost-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-total-card {
+    grid-column: auto;
+  }
+
+  .cost-summary-card {
+    padding: 17px;
+  }
+
+  .cost-panel {
+    padding: 16px;
+  }
+
+  .cost-service-value {
+    gap: 6px;
+  }
+}
