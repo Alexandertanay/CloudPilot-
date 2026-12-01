@@ -92,6 +92,19 @@ jobs:
             core.info(`Owner ID: ${payload.repository_owner_id}`);
             core.info(`Repository ID: ${payload.repository_id}`);
             core.info(`Expiry: ${new Date(payload.exp * 1000).toISOString()}`);
+                  - name: Check GitHub OIDC signing key
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken('sts.amazonaws.com');
+
+            const header = JSON.parse(
+              Buffer.from(token.split('.')[0], 'base64url').toString('utf8')
+            );
+
+            core.info(`Algorithm: ${header.alg}`);
+            core.info(`Key ID: ${header.kid}`);
 
 
       # 11. Authenticate with AWS using GitHub OIDC
