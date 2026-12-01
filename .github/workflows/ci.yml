@@ -29,7 +29,13 @@ jobs:
       - name: Install backend dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r backend/requirements.txt
+          python -m pip install -r backend/requirements-dev.txt
+
+
+      - name: Run backend tests
+        working-directory: backend
+        run: python -m pytest -v
+          
 
       # 4. Validate Python syntax
       - name: Validate backend
