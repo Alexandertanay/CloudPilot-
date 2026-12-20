@@ -1,0 +1,23 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: cloudpilot-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - cloudpilot_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: cloudpilot-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  cloudpilot_data:
+
