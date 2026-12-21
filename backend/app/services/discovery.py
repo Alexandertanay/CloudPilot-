@@ -1,6 +1,5 @@
 
-
-from app.aws.mock_provider import MockAWSProvider
+from app.aws.factory import get_aws_provider
 from app.aws.provider import AWSProvider
 from app.models.resources import DiscoveryResult, AWSResources
 
@@ -8,10 +7,10 @@ from app.models.resources import DiscoveryResult, AWSResources
 def discover_aws_resources(
     provider: AWSProvider | None = None
 ) -> DiscoveryResult:
-    """Discover resources through the selected provider."""
+    """Discover resources through the selected AWS provider."""
 
     if provider is None:
-        provider = MockAWSProvider()
+        provider = get_aws_provider()
 
     account = provider.get_account()
     ec2 = provider.get_ec2_instances()
@@ -31,4 +30,5 @@ def discover_aws_resources(
             ecs=ecs,
         ),
     )
+
 
